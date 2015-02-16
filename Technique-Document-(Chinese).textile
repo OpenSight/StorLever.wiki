@@ -34,11 +34,53 @@ Ajenti是另一个十分优秀的开源项目，它也是由纯python开发，�
 
 OpenLMI是一个很StorLever十分类似的项目，而且已经包含在RHEL 7的RPM包中。它也向管理员提供了一组API接口来对Linux进行远程配置、管理、监视。但我们认为，这个项目的实现方式是不合理的，OpenLMIi是基于一种称为“WBEM”的技术来实现它的扩展性。相比于RESTful，WBEM是一种非常复杂的技术框架，最初由大型企业例如微软、康柏、思科等在90年代发起，用于支持企业级分布式计算环境。它由很多组件和协议种类组成，灵活且可靠，但对于很多人来说都会感到很难理解，很难部署，很难开发。它在网络中传输的报文也是不可直接被人们阅读的。因此我们认为用这么复杂的架构及技术实现Linux的远程管理并不合适。我们需要用更简单更有生命力的技术结构。相比于OpenLMI，StorLever是一个实现类似功能的轻量级的解决方案。
 
-h2. StorLever的特点
+h2. StorLever的亮点
+
+* 集成了Linux系统的多种存储管理技术，包括LVM，阵列，NAS/SAN等等
+* 提供多种操作接口，包括RESTful风格API，Web UI，CLI（另外项目），SDK（另外项目）
+* 可扩展，添加插件十分容易
+* 简单，纯Python
 
 h2. StorLever所管理的系统资源
 
+存储资源，我们是指系统中的各种存储实体及相关技术，以下列出了StorLever所能够管理的Linux系统中的存储资源。
+
+* Block device
+* SCSI device
+* MD Raid
+* Mega Raid (LSI chip, through extension)
+* LVM
+* XFS 
+* EXT4 
+* NFS Client & Server
+* SAMBA Server
+* FTP Server
+* iSCSI Initiator & Target(TGT) 
+* SMART
+
+以下列出了StorLever所管理的Linux系统中的网络资源。
+
+* Ethernet Interface
+* Bond Interface
+* Route Table
+* DNS Config
+
+还有下列Linux系统中的其他系统资源
+
+* NTP
+* SNMP
+* User&Group
+* Host
+* Zabbix Agent
+* Mail Agent
+* HTTP
+
 h1. StorLever的软件架构
+
+StorLever项目的总体软件结构如下图所示。 
+
+
+
 
 h1. StorLever如何使用
 
