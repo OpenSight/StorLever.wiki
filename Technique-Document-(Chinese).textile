@@ -79,7 +79,7 @@ h1. StorLever的软件架构
 
 StorLever项目的总体软件结构如下图所示。 
 
-
+!images/arch.png(StorLever软件结构)!
 
 
 h1. StorLever如何使用
