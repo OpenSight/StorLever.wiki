@@ -1,4 +1,4 @@
-h1. StorLever是什么？ 
+# StorLever是什么？ 
 
 StorLever是一个部署在Linux服务器上的配置、管理、监控系统，用于管理服务器上的各种网络和存储资源（功能）。它提供了一组精心设计的RESTful风格的Web可编程接口，以及一个简介的Web操作面板。
 
@@ -12,7 +12,7 @@ StorLever不是一个封闭的软件，它提供众多存储管理功能的同�
 
 StorLever由纯Python开发，因此它很简单，容易理解，稳定可靠，部署和开发都很容易。 StorLever的设计原则是简单，可扩展，容易使用。
 
-h2. 为什么需要StorLever
+## 为什么需要StorLever
 
 一般情况下，Linux的发行版本会为系统管理员提供两种方式的本地操作接口，即命令行接口和图形界面。这两种方式曾经是管理Linux系统最流行的方式。随着网络，尤其是因特网的快速发展，Linux系统常常是部署在远程的服务器（例如虚拟主机）上，上述两种本地接口无法应用于这种环境，管理员喜欢使用SSH登陆到远程的主机来管理配置它们。通过SSH方式来管理是十分灵活的，但却也是困难的，痛苦的，而且耗时的。因此，很多Web控制面板的项目就被开发出来帮助系统管理员轻松地完成配置管理工作。
 
@@ -34,14 +34,14 @@ Ajenti是另一个十分优秀的开源项目，它也是由纯python开发，�
 
 OpenLMI是一个很StorLever十分类似的项目，而且已经包含在RHEL 7的RPM包中。它也向管理员提供了一组API接口来对Linux进行远程配置、管理、监视。但我们认为，这个项目的实现方式是不合理的，OpenLMIi是基于一种称为“WBEM”的技术来实现它的扩展性。相比于RESTful，WBEM是一种非常复杂的技术框架，最初由大型企业例如微软、康柏、思科等在90年代发起，用于支持企业级分布式计算环境。它由很多组件和协议种类组成，灵活且可靠，但对于很多人来说都会感到很难理解，很难部署，很难开发。它在网络中传输的报文也是不可直接被人们阅读的。因此我们认为用这么复杂的架构及技术实现Linux的远程管理并不合适。我们需要用更简单更有生命力的技术结构。相比于OpenLMI，StorLever是一个实现类似功能的轻量级的解决方案。
 
-h2. StorLever的亮点
+## StorLever的亮点
 
 * 集成了Linux系统的多种存储管理技术，包括LVM，阵列，NAS/SAN等等
 * 提供多种操作接口，包括RESTful风格API，Web UI，CLI（另外项目），SDK（另外项目）
 * 可扩展，添加插件十分容易
 * 简单，纯Python
 
-h2. StorLever所管理的系统资源
+## StorLever所管理的系统资源
 
 存储资源，我们是指系统中的各种存储实体及相关技术，以下列出了StorLever所能够管理的Linux系统中的存储资源。
 
@@ -75,20 +75,22 @@ h2. StorLever所管理的系统资源
 * Mail Agent
 * HTTP
 
-h1. StorLever的软件架构
+# StorLever的软件架构
 
 StorLever项目的总体软件结构如下图所示。 
 
-!images/arch.png(StorLever软件结构)!
+![StorLever软件结构](images/arch.png)
 
+上图中，黄色框内是StorLever的内部结构，StorLever是一个基于Pyramid框架的Web应用（即WSGI APP），内部有三个主要部分（层次），分别是管理器，REST API模块，和Web面板模块。在实际部署中，StorLever默认使用Waitress作为Web服务器（即WSGI Server)，系统管理员可以通过浏览器访问StorLever的Web界面，也可以直接调用它的REST API。而部署在其他主机上的中心管理系统则可以通过对应的工具库或者SDK调用StorLever的REST API，对目标系统进行远程监控管理。
+若用户需要扩展StorLever的功能和接口（例如管理其他对象），则可以通过Python标准的
 
-h1. StorLever如何使用
+# StorLever如何使用
 
-h2. 安装与部署 
+## 安装与部署 
 
-h2. 使用
+## 使用
 
-h1. StorLever API手册
+# StorLever API手册
 
 
  
