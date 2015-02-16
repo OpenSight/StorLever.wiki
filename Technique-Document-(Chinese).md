@@ -104,7 +104,7 @@ StorLever项目的总体软件结构如下图所示。
 
 # StorLever如何使用
 
-> 有关StorLever安装、部署、使用方面的资料，请参考源码目录中的README.MD文档。
+> 有关StorLever安装、部署、使用方面的资料，请参考源码目录中的README文档。
 
 ## 安装与部署 
 
@@ -186,7 +186,7 @@ StorLever在启动时将会默认读入此配置文件。你能够对该文件�
 
 ### 使用RESTful API
 
-StorLever另外一个重要特色是提供了一组RESTful风格的API，你可以用一个http工具或者浏览器来测试它们。所有API对应的
+StorLever另外一个重要特色是提供了一组RESTful风格的API，你可以用一个http工具或者浏览器来测试它们。所有API的URL
 
 # StorLever API手册
 
