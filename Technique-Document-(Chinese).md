@@ -104,6 +104,8 @@ StorLever项目的总体软件结构如下图所示。
 
 # StorLever如何使用
 
+> 有关StorLever安装、部署、使用方面的资料，请参考源码目录中的README.MD文档。
+
 ## 安装与部署 
 
 StorLever是一个轻量级的Web应用，目的是于减轻CentOS/RHEL服务器上各种存储资源的管理工作。它使用纯Python语言开发，基于一个出色的Python的Web应用框架[Pyramid](http://www.pylonsproject.org/)来构建自己的Web服务。同时，利用了[PasteDeploy](http://pythonpaste.org/deploy/)系统来部署它的WSGI服务器/应用的配置。
@@ -150,10 +152,47 @@ StorLever在启动时将会默认读入此配置文件。你能够对该文件�
 
 以上步骤完成后，相信StorLever已经正在工作了，正式开始体验吧！！！
 
+### 系统引导时启动
+
+如果你想在系统引导的时候启动StorLever服务，你能够利用chkconfig工具来将StorLever的服务脚本加入到系统的rc.d目录中。
+
+    $ chkconfig --add storlever
+
+### 针对开发者
+
+如果你是一个想要调试或者开发StorLever的开发者，你可能只是想运行一下StorLever做测试，而不想直接将StorLever安装到你的系统。如果这样，你不应该按照上述的指引安装StorLever,你可以在StorLever的项目根目录下输入如下命令：
+
+    $ python setup.py develop
+
+此命令将不会把StorLever安装到你系统python的site-packages目录，而仅仅是在site-packages目录建立一个链接到StorLever项目的源码目录中。而且，该过程也不会将init脚本和paste配置文件安装到你系统的/etc/目录下。 
+
+然后，你能够输入以下的命令以前景模式运行StorLever服务。
+
+    $ pserve --reload storlever_dev.ini
+
+该命令能够在你的代码发生变化时自动重新装载应用，而且能够输出很多有用的调试/出错信息。
+
 ## 使用
 
+当你成功安装并在你的系统中启动了StorLever服务后，你能够通过两种方式使用StorLever。默认情况下，StorLever服务将会监听TCP 6543端口。
+
+### 使用Web控制面板
+
+在你本地的浏览器中输入如下如下的URL即可进行StorLever的用户登录页面。
+
+    http://[host_ip]:[port]/
+
+[host_ip]是运行StorLever的主机的IP地址，[port]是StorLever服务监听的端口号，默认的登陆用户名为admin,密码为123456。
+
+### 使用RESTful API
+
+StorLever另外一个重要特色是提供了一组RESTful风格的API，你可以用一个http工具或者浏览器来测试它们。所有API对应的
 
 # StorLever API手册
+
+# 如何参与StorLever的开发
+
+
 
 # 如何开发StorLever的插件
  
