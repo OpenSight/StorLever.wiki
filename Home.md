@@ -18,5 +18,5 @@ The API reference guide of StorLever can be found below:
 
 Currently, StorLever has some How-to documents focus on different topic, inlude: 
 
-* [How to install & start StorLever](installation)
+* [How to install & start StorLever](installation-howto)
 
