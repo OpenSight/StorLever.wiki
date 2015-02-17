@@ -7,7 +7,22 @@ StorLever is a management, configuration, monitor system for storage & network r
 which provides a set of well-designed RESTful-styled web API as well as a web panel. For detail, please
 refer to [technique document](Technique-Doucment-(English))
 
-StorLever Project is powered by OpenSight Studio which is located at the beautiful city, Hangzhou of China. OpenSight studio was started up at 2013, which focus on the R&D of the Internet Video surveillance Technology. StorLever is our first opensource project to provide a solid storage for Video Recording. 
+StorLever is based on the RHEL/CentOS Linux distribution, and make use of the mature management tools included in the Linux system. The Resources which StorLever can manged includes: 
+
+* Block Device
+* SCSI Device
+* LVM Device
+* Ethnet Device
+* RAID Device
+* IP-SAN Device
+* NAS Server
+* IP-SAN Target
+* File System
+* ......
+
+StorLever make use of the excellent simple RESTful API to output its functionality to user. 
+
+StorLever Project is Developed by OpenSight Studio which is located at the beautiful city, Hangzhou of China. OpenSight studio was started up at 2013, which is a Technical R&D Studio focusing on the Internet Video surveillance Technology. StorLever is our first opensource project to provide a solid storage for Video Recording. 
 
 
 # Documents
