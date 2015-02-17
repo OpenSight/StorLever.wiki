@@ -186,9 +186,16 @@ StorLever在启动时将会默认读入此配置文件。你能够对该文件�
 
 ### 使用RESTful API
 
-StorLever另外一个重要特色是提供了一组RESTful风格的API，你可以用一个http工具或者浏览器来测试它们。所有API的URL
+StorLever另外一个重要特色是提供了一组RESTful风格的API，你可以用一个http工具或者浏览器来测试它们。所有API的URL都是以下面的前缀开始。
+
+    http://[host_ip]:[port]/storlever/api/
+
+你能够参考StorLever WIKI的API手册来获取更多信息。
 
 # StorLever API手册
+
+StorLever的API是RESTful风格的Web Service，参考手册在StorLever的[Wiki](https://github.com/OpenSight/StorLever/wiki/API-Reference-v1.0)中提供。
+
 
 # 如何参与StorLever的开发
 
