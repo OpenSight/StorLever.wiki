@@ -79,9 +79,9 @@ StorLever由纯Python开发，因此它很简单，容易理解，稳定可靠�
 
 StorLever项目的总体软件结构如下图所示。 
 
-![StorLever软件结构](http://storlever.opensight.cn/images/arch.png)
+![StorLever软件结构](images/arch.png)
 
-> 上图中，黄色框内是StorLever的内部结构，StorLever是一个基于[Pyramid](http://www.pylonsproject.org/)框架的Web应用（即WSGI APP），内部有三个主要部分（层次），分别是管理器，REST API模块，和Web面板模块。在实际部署中，StorLever默认使用Waitress作为Web服务器（即WSGI Server)，系统管理员可以通过浏览器访问StorLever的Web界面，也可以直接调用它的REST API。而部署在其他主机上的中心管理系统则可以通过对应的工具库或者SDK调用StorLever的REST API，对目标系统进行远程监控管理。
+> 上图中， 橘色框内是StorLever的内部结构，StorLever是一个基于[Pyramid](http://www.pylonsproject.org/)框架的Web应用（即WSGI APP），内部有三个主要部分（层次），分别是管理器，REST API模块，和Web面板模块。在实际部署中，StorLever默认使用Waitress作为Web服务器（即WSGI Server)，系统管理员可以通过浏览器访问StorLever的Web界面，也可以直接调用它的REST API。而部署在其他主机上的中心管理系统则可以通过对应的工具库或者SDK调用StorLever的REST API，对目标系统进行远程监控管理。
 若用户需要扩展StorLever的功能和接口（例如需要管理其他对象），则可以对其开发的扩展程序（Plugin），通过Python语言默认提供的程序扩展方式（setuptools的entry_points机制），对StorLever的三个主要部分进行补充。补丁后的StorLever即可以输出对应的接口和Web界面，就像是StorLever项目的原生接口一般。
 
 > 下面分别简单描述StorLever的三个主要部分
