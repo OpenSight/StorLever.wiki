@@ -1,5 +1,5 @@
-Introduction
-===========
+# 1 Introduction
+----------------------
 
 StorLever is a management, configuration, monitor system for storage & network resource of Linux, 
 which provides a set of well-designed RESTful-styled web API as well as a web panel. 
@@ -29,8 +29,7 @@ StorLever is built on the pure python so that it's simple, understandable, stabl
 The principle of StorLever's design is Simple, Extensible, Easy to use.
  
 
-Highlights:
-----------------
+## 1.1 Highlights:
 
 * Integrates various storage technologies of Linux,including LVM, Raid, NAS/SAN, etc.
 * Provides various interface, including RESTful API, Web UI, CLI(in sub-project), SDK(in sub-project)
@@ -38,8 +37,7 @@ Highlights:
 * Simple, pure python
 
 
-Storage Resources
------------------
+## 1.2 Storage Resources
 
 By "storage resources" we mean block devices, RAID, LVM, NAS etc.
 Following is a non-exhaustive list of what is under the control of the newest StorLever:
@@ -58,8 +56,7 @@ Following is a non-exhaustive list of what is under the control of the newest St
 
 For the complete list of software packages involved, check out the dependency document.
 
-Why StorLever
--------------------
+## 1.3 Why StorLever
 
 Traditionally, Linux distribution would provides two kinds of local operation interface for 
 system administrator, typical CLI and GUI. They used to be the most popular approach to manage
@@ -74,8 +71,7 @@ which need the simple management APIs of the remote system.
  
 StorLever is the answer of these problem.
 
-Why Web API
------------
+## 1.4 Why Web API
 
 All those "resources" mentioned above, come with their own utilities like command line
 and configuration files for the management purpose, but unfortunately all in different style.
@@ -89,8 +85,7 @@ in mind during API designing, people will find them easy to understand.
 
 All those API are HTTP based, which makes them totally platform and programming language independent.
 
-Differences with other similar projects
----------------------------------------
+## 1.5 Differences with other similar projects
 
 There are already projects like openfiler which service the similar purpose, but what's
 the difference?
@@ -120,8 +115,8 @@ StorLever is an alternative lightweight solution to fulfill the same mission.
 
 
 
-Install
-====================
+# 2 Install
+------------------
 
 StorLever is web service designed to ease the management of various
 storage resource on your CentOS/RHEL 6 server. It is based on the brilliant 
@@ -131,21 +126,19 @@ and make use of [PasteDeploy](http://pythonpaste.org/deploy/) system to deploy i
 It requires Python 2.6 or higher, but Python 3k is not supported. 
 
 
-Installing from source code
--------------------
+## 2.1 Installing from source code
 
 Download and unzip StorLever's source package in your Linux system. StorLever can be run on RHEL/CentOS 6 or above,
 for other Linux distribution(like Fedora, Ubuntu), it's not sure can be run. 
 
 At the StorLever project's root directory, enter the following command to install StorLever into your Linux system 
 
-	$ python setup.py install
+    $ python setup.py install
 	
 This installation process would check any require project and download them from pypi. 
 
 
-Configure
----------------------
+## 2.2 Configure
 
 StorLever would install its paste config file into your system at the following path:
 
@@ -155,8 +148,7 @@ This configure file would be read at StorLever startup by default. You should ke
 in this file, except the server port. Server listen port for StorLever is 6543 by default, and you can change it as you want.
 
 
-Startup
----------------------
+## 2.3 Startup
 
 After installing StorLever successfully, you can start up StorLever's service in two way: 1) daemon mode; 2) foreground mode.
 
@@ -184,8 +176,7 @@ StorLever's paste config file can be chosen the ini file under StorLever project
 After that, StorLever is running, enjoy!!!!  
 
 
-Startup On Boot
-------------------------------
+## 2.4 Startup On Boot
 
 If you want to automatically start up StorLever on system boot, you can make use of chkconfig utility to add 
 StorLever's service into the system rc.d directory:
@@ -193,13 +184,12 @@ StorLever's service into the system rc.d directory:
     $ chkconfig --add storlever 
 
 	
-For Developer
-------------------------
+## 2.5 For Developer
 
 If you are a developer who want to debug/develop StorLever, maybe you don't want to install StorLever in your system 
 but just want to run it. You can enter the following command at the StorLever's project root directory: 
 
-	$ python setup.py develop
+    $ python setup.py develop
 
 This instruction would never install the StorLever in your python's site-packages directory. Instead, it just makes a link 
 in your python's site-packages directory to the StorLever's project root directory. Also, this process would not 
@@ -213,8 +203,7 @@ this command can automatically reload your code when code change found, and it c
 when unexpected exception raised in the code, and some other helpful functionality for code debug.
 
 
-Virtualenv
-----------
+## 2.6 Virtualenv
 
 If you are a new comer of python, you can skip this section. 
 
@@ -228,15 +217,15 @@ For more about this topic, check out its official document
 
 
 
-Usage
-====================
+# 3 Usage
+--------------
 
 After you successfully install StorLever and start it up in your system, your can use StorLever service in two way. 
 By default, StorLever listens on TCP port 6543, and you can change it in the paste ini configure file. 
 
 
-Use StorLever with web panel
------------------------------------
+## 3.1 Use StorLever with web panel
+
 
 You can enter the following URL in your browser to get into StorLever's login Page. 
 
@@ -246,8 +235,7 @@ You can enter the following URL in your browser to get into StorLever's login Pa
 The login user by default is admin, password is 123456. 
 
 
-Use StorLever with RESTful API
------------------------------------
+## 3.2 Use StorLever with RESTful API
 
 On the other hand, StorLever highlights its RESTful-style API, you can use a http tools or browser to test them.
 All API URI starts with the following string, and does not need authentication by now. 
@@ -258,8 +246,8 @@ You can refer to doc/api_ref.rst for more detail about each API's usage.
 
 
 
-Development
-====================
+# 4 Development
+-----------------------
 
 StorLever make use of Github to host its latest code with the following URL:
 
@@ -271,8 +259,7 @@ If Developers want to participate in StorLever's development and contribute thei
 they should use the Fork + Pull Request mechanism against StorLever's master branch. 
 If StorLever adopt your code, we would put your name in StorLever author list. Thanks for your suppport
 
-Architecture
-----------------------
+## 4.1 Architecture
 
 We provides a architecture picture in doc/ directory to help developer to understand StorLever's structure. 
 
@@ -299,8 +286,7 @@ This layer make use of REST layer and provide a Web UI to administrator
 We provide a specific document to describe the Web Page's design in doc/ directory.
 
 
-Write an extension
------------------------
+## 4.2 Write an extension
 
 If you want to develop an extension(plug-in) for StorLever, you should follow some convention of StroLever. 
 And each extension has the same architecture with StorLever, also includes three layers. 
