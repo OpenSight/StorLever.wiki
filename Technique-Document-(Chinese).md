@@ -1,4 +1,5 @@
 # 1 StorLever是什么？ 
+---------------------------
 
 StorLever是一个部署在Linux服务器上的配置、管理、监控系统，用于管理服务器上的各种网络和存储资源（功能）。它提供了一组精心设计的RESTful风格的Web可编程接口，以及一个简介的Web操作面板。
 
@@ -76,6 +77,7 @@ StorLever由纯Python开发，因此它很简单，容易理解，稳定可靠�
 * HTTP
 
 # 2 StorLever的软件架构
+-------------------------------------
 
 StorLever项目的总体软件结构如下图所示。 
 
@@ -103,6 +105,7 @@ StorLever项目的总体软件结构如下图所示。
 
 
 # 3 StorLever如何使用
+-------------------------------
 
 > 有关StorLever安装、部署、使用方面的资料，请参考源码目录中的README文档。
 
@@ -193,11 +196,13 @@ StorLever另外一个重要特色是提供了一组RESTful风格的API，你可�
 你能够参考StorLever WIKI的API手册来获取更多信息。
 
 # 4 StorLever API手册
+---------------------------
 
 StorLever的API是RESTful风格的Web Service，参考手册在StorLever的[Wiki](https://github.com/OpenSight/StorLever/wiki/API-Reference-v1.0)中提供。
 
 
 # 5 如何参与StorLever的开发
+-------------------------------
 
 StorLever的最新代码托管在Github上，项目的URL是： 
 
@@ -208,6 +213,7 @@ StorLever的最新代码托管在Github上，项目的URL是：
 如果开发者想参与StorLever的开发，向StorLever贡献他们的代码。我们建议使用Github提供的Fork + Pull Request模式向StorLever的master分支推送你的修改。如果StorLever采纳了你的代码，我们将会把你的名称放入StorLever的作者列表中，感谢大家的参与。
 
 # 6 如何开发StorLever的插件
- 
+--------------------------------
+
 如果你想开发一个StorLever的扩展（插件），你应该遵循和StorLever一致的习惯和代码风格。StorLever的扩展（插件）应该和StorLever保持相同的软件结构，也应该包含三个部分：管理器，REST API， Web面板三个主要部分，并基于Pyramid框架输出其Web服务。
 我们将会在Wiki中提供一份How-to文档来详细解释插件开发的主题。StorLever的项目源码中也包含了一个扩展程序（megaraid）的样列供开发者参考
