@@ -271,29 +271,39 @@ storlever目前一级菜单有三个：系统、存储、服务器，以下分�
 1.2.1.1 网络接口列表
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-以列表方式呈现系统包含的所有网络接口，包括物理接口，loop接口，以及bond接口，每个接口需要包含如下信息：
+以列表方式呈现系统包含的所有网络接口，包括物理接口，bond接口，
+每个接口需要包含如下信息：
 
 1. 接口名称
 2. ip + 掩码
 3. 网关地址
-4. 接口类型：bond, bond slave，physical, loop；若是bond需给出bond mode
-4. mac
-5. 速度：百兆/千兆
+4. 接口类型：bond, bond slave，physical
+5. 自动协商
+6. 全双工
+7. 当前速度  单位：Mb/s
+8. mac
+9. 链路连接：
 6. 是否被启用
 
-同时每个接口都应能被配置，配置的内容包括：
+菜单中可以显示名称，IP/mask， mac， 启动， 其余信息应该在展开页面中显示。
+
+展开页面中包括两个子标签：详细、统计
+
+在详细子标签中，应该将该网口所有信息显示出来，其中，以下信息是配置信息，可以修改，其余不能修改：
 
 1. 修改IP
 2. 修改掩码
 3. 修改网关
-4. 启用/停用接口
+4. 启用/停用接口 （可以做成操作按钮）
+
+
+统计子标签中，应该周期性刷新数据，并给出流量统计。
 
 所涉及访问的API URL包括但不限于如下：
 
 * /network/eth_list
 * /network/eth_list/{port_name}
-* /network/bond/bond_list
-* /network/bond/bond_list/{port_name}
+* /network/eth_list/{port_name}/stat
 * /network/eth_list/{port_name}/op
 
 1.2.1.2 网络接口统计信息
